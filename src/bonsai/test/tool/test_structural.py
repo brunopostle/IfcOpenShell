@@ -343,3 +343,11 @@ class TestModelAxes(NewFile):
         assert subject.to_model_axes(load, {"PlanarForceZ": -2.0})["PlanarForceZ"] == 2.0
         turned = subject.to_model_axes(load, {"LinearForceZ": -2.0, "LinearMomentY": 1.0})
         assert (turned["LinearForceZ"], turned["LinearMomentY"]) == (2.0, -1.0)
+
+
+class TestGetVertexRepresentation(NewFile):
+    def test_a_connection_without_a_representation(self):
+        ifc = ifcopenshell.file(schema="IFC4")
+        tool.Ifc.set(ifc)
+        connection = ifc.createIfcStructuralPointConnection()
+        assert subject.get_vertex_representation(connection) is None
