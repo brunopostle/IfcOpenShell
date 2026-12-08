@@ -45,4 +45,4 @@ class TestUnnamedEntityData(NewFile):
             LoadedBy=[group],
         )
         tool.Structural.get_structural_props().activity_type = "Action"
-        assert LoadGroupDecorationData.load_groups_to_show() == [(str(group.id()), ".   L.Case:    ", "")]
+        assert LoadGroupDecorationData.load_groups_to_show() == [(str(group.id()), "Unnamed", "")]
